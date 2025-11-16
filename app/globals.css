@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #030712;
+}
+
+.grid-overlay {
+  position: relative;
+  isolation: isolate;
+}
+
+.grid-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    );
+  background-size: 80px 80px;
+  opacity: 0.7;
+  z-index: -2;
+}
+
+.grid-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--hero-gradient);
+  z-index: -3;
+}
+
+:root {
+  --hero-gradient: radial-gradient(
+      circle at 20% 20%,
+      rgba(79, 211, 255, 0.45),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 80% 30%,
+      rgba(139, 255, 155, 0.4),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 50% 80%,
+      rgba(94, 245, 255, 0.35),
+      transparent 60%
+    );
+}
+
+.section-blur {
+  position: relative;
+  isolation: isolate;
+}
+
+.section-blur::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.18), transparent);
+  z-index: -1;
+}
